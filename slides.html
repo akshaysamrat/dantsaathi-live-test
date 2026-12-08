@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DantSaathi: end-to-end product demo, 9 Dec 2026</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#f4f6fa;color:#1d2433;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#0f3d8a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 1rem;background:#0f3d8a;color:#fff;font-size:.9rem}
+.top a{color:#fff}
+.deck{position:fixed;top:2.4rem;bottom:3.4rem;left:0;right:0}
+.slide{display:none;position:absolute;inset:0;padding:.8rem 1rem;flex-direction:column;align-items:center}
+.slide.on{display:flex}
+.slide h2{margin:0 0 .4rem;font-size:1.3rem;text-align:center}
+.pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #dfe3ea;border-radius:6px;background:#fff}
+.cap{margin:.5rem 0 0;max-width:60rem;text-align:center}
+.tag{display:inline-block;font-size:.75rem;background:#eef3ff;color:#0f3d8a;border-radius:4px;padding:1px 6px;margin-right:.3rem;vertical-align:middle}
+.text{justify-content:center;text-align:center}
+.text h1{font-size:2rem;margin:0 0 .6rem}
+.text p{max-width:44rem;margin:.3rem auto}
+.sec h1{color:#0f3d8a}
+.sec .num{font-size:1rem;color:#667;margin-bottom:.3rem}
+.found{justify-content:flex-start;overflow:auto}
+.found ol{max-width:48rem;margin:.4rem auto;padding-left:1.4rem}
+.found li{margin:.35rem 0}
+.nav{position:fixed;left:0;right:0;bottom:0;height:3.4rem;display:flex;align-items:center;justify-content:center;gap:1rem;background:#fff;border-top:1px solid #dfe3ea}
+.nav button{font:inherit;padding:.45rem 1.1rem;border:1px solid #0f3d8a;background:#0f3d8a;color:#fff;border-radius:6px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+#count{min-width:5rem;text-align:center;color:#445}
+@media (max-width:600px){.slide h2{font-size:1.05rem}.cap{font-size:.9rem}.text h1{font-size:1.4rem}.top span{display:none}}
+</style></head><body>
+<div class="top"><a href="index.html">&larr; Live test results</a><span>Use the arrow keys or swipe</span></div>
+<div class="deck" id="deck">
+
+<section class="slide text"><h1>DantSaathi: end-to-end product demo, 9 Dec 2026</h1>
+<p>Company console &rarr; new clinic &rarr; clinic portal &rarr; patient on WhatsApp &rarr; back to the clinic and the company.</p>
+<p>Live site, test mode, test data only. Passwords and login codes were typed by the CEO, never shown here.</p></section>
+
+<section class="slide text sec"><div class="num">Part 1</div><h1>Console</h1><p>The company console: all clinics, money, messages, errors and AI in one place.</p></section>
+
+<section class="slide"><h2>Overview</h2><div class="pic"><img src="assets/c01-console-overview.jpg" alt="Console overview"></div><p class="cap">Last 30 days across all clinics: clinics, monthly revenue, appointments, WhatsApp messages, AI cost and open errors.</p></section>
+<section class="slide"><h2>DantSaathi HQ</h2><div class="pic"><img src="assets/c02-console-hq.jpg" alt="DantSaathi HQ"></div><p class="cap">Our team, our tasks, our road to launch: live job status for each team member.</p></section>
+<section class="slide"><h2>Spend</h2><div class="pic"><img src="assets/c06-console-spend.jpg" alt="Spend"></div><p class="cap">What WhatsApp, AI and the servers cost this month. Every row is labelled Real, Estimate or Sample, so sample numbers are never mistaken for a bill.</p></section>
+<section class="slide"><h2>Payment claims</h2><div class="pic"><img src="assets/c07-console-payment-claims.jpg" alt="Payment claims"></div><p class="cap">Clinics that tapped "I have paid" for their UPI plan payment. Approve marks the invoice paid and activates the plan.</p></section>
+<section class="slide"><h2>Activity</h2><div class="pic"><img src="assets/c08-console-activity.jpg" alt="Activity"></div><p class="cap">Every AI call, WhatsApp message, e-mail and error, newest first. Codes, counts, rupees and times only: no message text, names or phone numbers.</p></section>
+<section class="slide"><h2>Errors</h2><div class="pic"><img src="assets/c10-console-errors.jpg" alt="Errors"></div><p class="cap">Open error kinds per clinic. Now: 28 bad webhook signatures (Platform) and 1 AI timeout (29 Nov).</p></section>
+<section class="slide"><h2>WhatsApp numbers</h2><div class="pic"><img src="assets/c11-console-wa-numbers.jpg" alt="WhatsApp numbers"></div><p class="cap">The shared number +91 72610 39455: On, quality GREEN, tier 250/day. "Check with Meta" asks Meta live.</p></section>
+<section class="slide"><h2>Support access</h2><div class="pic"><img src="assets/c12-console-support.jpg" alt="Support access"></div><p class="cap">Conversation text is hidden by default. Reading one needs a reason, is shown in the clinic owner's Access log, and ends after 30 minutes.</p></section>
+<section class="slide"><h2>AI usage</h2><div class="pic"><img src="assets/c14-console-ai-usage.jpg" alt="AI usage"></div><p class="cap">10 AI tasks, all on free NVIDIA models, cost Rs 0. Per-clinic monthly token limit; at 100% the bot keeps to buttons.</p></section>
+<section class="slide"><h2>AI routing</h2><div class="pic"><img src="assets/c15-console-ai-routing.jpg" alt="AI routing"></div><p class="cap">Model per task, fallback, cache, AI kill switch and parallel-patients switch. Changes reach the servers in about a minute, no restart.</p></section>
+<section class="slide"><h2>Assistant teachers (phones masked)</h2><div class="pic"><img src="assets/c16-console-teachers-masked.jpg" alt="Assistant teachers"></div><p class="cap">Teacher phones whose taught words count for all clinics. Each taught word has a "Take back" button.</p></section>
+<section class="slide"><h2>Database</h2><div class="pic"><img src="assets/c17-console-db.jpg" alt="Database"></div><p class="cap">Owner-only live SQL, tables, chats and audit log, with CSV/JSON download.</p></section>
+
+<section class="slide text sec"><div class="num">Part 2</div><h1>Register a clinic</h1><p>The company adds a new clinic; the owner logs in to the clinic portal.</p></section>
+<section class="slide"><h2>Clinic is ready</h2><div class="pic"><img src="assets/n02-clinic-ready-masked.jpg" alt="Clinic is ready"></div><p class="cap">14-day trial on the shared WhatsApp number: patients find the clinic with its clinic code. Login details are hidden here; the password is shown only once.</p></section>
+<section class="slide"><h2>Portal login</h2><div class="pic"><img src="assets/d01-portal-login-page.jpg" alt="Portal login"></div><p class="cap">Two ways in: phone (code on WhatsApp) or e-mail and password.</p></section>
+<section class="slide"><h2>First login</h2><div class="pic"><img src="assets/d04-portal-set-password.jpg" alt="Set password"></div><p class="cap">A temporary password forces the owner to choose their own.</p></section>
+<section class="slide"><h2>Schedule</h2><div class="pic"><img src="assets/d05-portal-schedule.jpg" alt="Schedule"></div><p class="cap">Default opening hours Mon-Sat 09:00-19:00, break 13:00-14:00, made with the clinic.</p></section>
+
+<section class="slide text sec"><div class="num">Part 3</div><h1>Team and rules</h1><p>Two more dentists, a receptionist, and the booking rules.</p></section>
+<section class="slide"><h2>Booking rules</h2><div class="pic"><img src="assets/d07-portal-booking-rules.jpg" alt="Booking rules"></div><p class="cap">3 dentists (Priya Sinha, Rahul Verma, Anjali Kumari) and receptionist Sunita. Slot grid 5 min, 60 min notice, 30 days ahead, 3 slots offered, hold 300 s.</p></section>
+
+<section class="slide text sec"><div class="num">Part 4</div><h1>Patient journey</h1><p>Patient on WhatsApp &rarr; clinic &rarr; company.</p></section>
+<section class="slide"><h2>Patient books on WhatsApp</h2><div class="pic"><img src="assets/e01-patient-booked-chat.png" alt="Patient booked"></div><p class="cap">Clinic code &rarr; language &rarr; consent &rarr; "I want a checkup tomorrow" &rarr; Dr. Rahul Verma &rarr; 11:00 AM &rarr; Confirm. No AI needed; buttons and rules did it.</p></section>
+<section class="slide"><h2>Hand-off to a person</h2><div class="pic"><img src="assets/e02-portal-inbox-reply.jpg" alt="Portal inbox"></div><p class="cap">Patient taps "Talk to reception". The chat moves to Inbox &rarr; "Needs human", the assistant goes quiet, and Sunita replies from the portal.</p></section>
+<section class="slide"><h2>Patient gets the reply</h2><div class="pic"><img src="assets/e07-patient-gets-reception-reply.png" alt="Patient gets the reply"></div><p class="cap">The receptionist's portal message arrives on the patient's WhatsApp.</p></section>
+<section class="slide"><h2>Calendar</h2><div class="pic"><img src="assets/e03-portal-calendar-booking.jpg" alt="Calendar"></div><p class="cap">Thu 10 Dec: 11:00 Akshay in Dr. Rahul Verma's column.</p></section>
+<section class="slide"><h2>Console: onboarding journey 7/8</h2><div class="pic"><img src="assets/e04-console-journey-7of8.jpg" alt="Onboarding journey"></div><p class="cap">Created, owner logged in, services, doctors, hours, first patient message 02:15, first booking 02:25.</p></section>
+<section class="slide"><h2>Console: Activity</h2><div class="pic"><img src="assets/e05-console-activity.jpg" alt="Console activity"></div><p class="cap">Every bot message, the staff alert (one delivered, one failed for a made-up number) and the staff reply, with cost.</p></section>
+
+<section class="slide text sec"><div class="num">Part 5</div><h1>Clinic alert</h1><p>Reception books for today, then moves it; the patient gets an alert each time.</p></section>
+<section class="slide"><h2>Reception books and moves</h2><div class="pic"><img src="assets/f01-portal-moved-to-1135.jpg" alt="Today's queue"></div><p class="cap">Reception books Akshay for Cleaning today 10:00 with Dr. Priya Sinha (source: Reception), then moves it to 11:35.</p></section>
+<section class="slide"><h2>Patient gets both alerts</h2><div class="pic"><img src="assets/f02-patient-gets-booking-and-move-alerts.png" alt="Patient alerts"></div><p class="cap">"Appointment booked ... 10:00" and then "... 11:35", each with Reschedule / Cancel buttons.</p></section>
+
+<section class="slide text found"><h1>What we found</h1>
+<ol style="text-align:left">
+<li><b>Welcome e-mail lands in Spam.</b> Check SPF, DKIM and DMARC before the pilot.</li>
+<li><b>Owner's number stays a patient of the old clinic.</b> Staff commands did not reach the new clinic.</li>
+<li><b>"Can I talk to a person?" doesn't hand off.</b> Only the button did, and one reply arrived in the wrong order.</li>
+<li><b>A moved appointment says "Appointment booked".</b> It should say "moved from 10:00 to 11:35".</li>
+<li><b>Portal Inbox</b> showed an empty list until a filter was clicked, and counts 3 chats for one patient.</li>
+<li><b>Adding a clinic for a phone that already has a login</b> gives no password.</li>
+<li><b>Wrong taught words are live for every clinic</b> ("nov" read as 21 days).</li>
+<li><b>Small:</b> chat routing also lists speech models; calendar ignores the date in the address; set-password page looks unstyled; journey step 3 stays Waiting on the shared number.</li>
+</ol></section>
+
+<section class="slide text"><h1>Thank you</h1><p>See the full results of the live test on WhatsApp, portal and console:</p><p><a href="index.html">Live test results &rarr;</a></p></section>
+
+</div>
+<div class="nav"><button id="prev" type="button">&larr; Prev</button><span id="count"></span><button id="next" type="button">Next &rarr;</button></div>
+<script>
+(function(){
+  var s=document.querySelectorAll('.slide'),i=0,c=document.getElementById('count'),p=document.getElementById('prev'),n=document.getElementById('next');
+  function go(k){i=Math.max(0,Math.min(s.length-1,k));for(var j=0;j<s.length;j++)s[j].classList.toggle('on',j===i);c.textContent=(i+1)+' / '+s.length;p.disabled=i===0;n.disabled=i===s.length-1;history.replaceState(null,'','#'+(i+1));}
+  p.onclick=function(){go(i-1)};n.onclick=function(){go(i+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown')go(i+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(s.length-1);});
+  var x=null;document.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(d<0?i+1:i-1);x=null},{passive:true});
+  go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body></html>
