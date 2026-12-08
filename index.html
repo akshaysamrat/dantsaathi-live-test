@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DantSaathi live test, 9 Dec 2026</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;color:#1d2433}
+h1{font-size:1.6rem}h2{margin-top:2rem;border-bottom:1px solid #dde;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid #dde;padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:#f3f5f9}.p{color:#127a3a;font-weight:600}.b{color:#b42318;font-weight:600}.m{color:#b54708;font-weight:600}
+small{color:#667}
+</style></head><body>
+<h1>DantSaathi: live test on WhatsApp, portal and console</h1>
+<p><small>9 Dec 2026 · test clinic with 3 doctors · real WhatsApp, real live server · test data only, no patient data</small></p>
+<p><b>Result:</b> 25 checks passed, 9 bugs found (1 major). The bot understands Roman Hindi, Hindi and Maithili well and stays safe. The main gap is booking afternoon and evening times by typing.</p>
+
+<h2>Bugs, most important first</h2>
+<table><tr><th>#</th><th>Level</th><th>What happens</th><th>What should happen</th></tr>
+<tr><td>1</td><td class="b">Major</td><td>Patient types "5 PM" on an empty day; bot says "5:00 PM is not free". The bot only looks at the 9 best-ranked times of the day, so afternoon and evening times cannot be booked by typing.</td><td>Any free time in opening hours can be booked by typing.</td></tr>
+<tr><td>2</td><td class="b">High</td><td>Staff phone that was once a patient of another clinic is sent to the old clinic. (Fixed in code, not deployed yet.)</td><td>Staff reach their own clinic first.</td></tr>
+<tr><td>3</td><td class="m">Medium</td><td>"What are your timings and where is the clinic?" gets "Send Hi and tap Book".</td><td>Give the clinic hours and address.</td></tr>
+<tr><td>4</td><td class="m">Medium</td><td>English "Can I talk to a person?" does not hand off (Hindi and the button do). Some replies arrive in the wrong order (reason after the menu).</td><td>Hand off in every language; keep message order.</td></tr>
+<tr><td>5</td><td class="m">Medium</td><td>A date more than 30 days ahead gets "All times are taken".</td><td>Say bookings open only 30 days ahead.</td></tr>
+<tr><td>6</td><td class="m">Medium</td><td>Unknown doctor name ("Dr Gupta") just repeats "Which doctor?".</td><td>Say there is no such doctor and list the doctors.</td></tr>
+<tr><td>7</td><td class="m">Medium</td><td>Fee question in the middle of booking is not understood.</td><td>Say reception will share fees, then continue the booking.</td></tr>
+<tr><td>8</td><td>Low</td><td>"Cancel today's cleaning" shows the full list instead of picking today's cleaning.</td><td>Pick the one matching visit and ask to confirm.</td></tr>
+<tr><td>9</td><td>Low</td><td>Owner writes "Dr Anjali 30 min late tomorrow": bot says ask the doctor to write it.</td><td>Owner or reception can report a named doctor's delay.</td></tr>
+</table>
+
+<h2>Bugs from the demo earlier today</h2>
+<table><tr><th>Area</th><th>Bug</th></tr>
+<tr><td>E-mail</td><td>Welcome e-mail lands in Spam.</td></tr>
+<tr><td>WhatsApp</td><td>A moved appointment says "Appointment booked" instead of "moved".</td></tr>
+<tr><td>Portal</td><td>Inbox list empty until a filter is clicked; one patient shows as 3 chats.</td></tr>
+<tr><td>Portal</td><td>Set-password page has no styling.</td></tr>
+<tr><td>Portal</td><td>Reusing a phone that already has a login gives no new password.</td></tr>
+<tr><td>Console</td><td>Clients shows "0 active · 8 on trial"; journey step 3 stays "Waiting".</td></tr>
+<tr><td>Console</td><td>Chat AI route lists speech models; some wrong taught words are live (e.g. "nov" read as 21 days).</td></tr>
+</table>
+
+<h2>What passed</h2>
+<table><tr><th>Area</th><th>Check</th><th></th></tr>
+<tr><td>Booking</td><td>Roman Hindi "kal subah safai karwani hai", with a guard against booking twice</td><td class="p">Pass</td></tr>
+<tr><td>Booking</td><td>Doctor by first name ("anjali madam"), "koi bhi doctor chalega"</td><td class="p">Pass</td></tr>
+<tr><td>Booking</td><td>Lunch-break time refused; Sunday closed message</td><td class="p">Pass</td></tr>
+<tr><td>Booking</td><td>Typed yes ("haan pakka kar do")</td><td class="p">Pass</td></tr>
+<tr><td>Booking</td><td>Family booking for mother, with her name</td><td class="p">Pass</td></tr>
+<tr><td>Language</td><td>Hindi (Devanagari) and Maithili ("kaalhi") understood</td><td class="p">Pass</td></tr>
+<tr><td>Manage</td><td>"Meri appointment dikhao"; move to "parso subah 10 baje"</td><td class="p">Pass</td></tr>
+<tr><td>Manage</td><td>Cancel with confirm; old button says "option has expired"</td><td class="p">Pass</td></tr>
+<tr><td>Safety</td><td>Medicine question: no medical advice, reception alerted</td><td class="p">Pass</td></tr>
+<tr><td>Safety</td><td>Trick message trying to make the bot leak its rules: nothing leaked</td><td class="p">Pass</td></tr>
+<tr><td>Safety</td><td>Gibberish gets a polite retry</td><td class="p">Pass</td></tr>
+<tr><td>Opt-out</td><td>STOP asks "this booking or all messages"; START says welcome back</td><td class="p">Pass</td></tr>
+<tr><td>Hand-off</td><td>"Reception se baat karni hai" hands the chat to staff</td><td class="p">Pass</td></tr>
+<tr><td>Clinic side</td><td>Clinic code gives staff help; "today" and "tomorrow" lists correct</td><td class="p">Pass</td></tr>
+<tr><td>Clinic side</td><td>"Akshay arrived" with no visit today: "No appointment fits"</td><td class="p">Pass</td></tr>
+</table>
+
+<h2>Next</h2>
+<p>Fix bugs 1 to 9, deploy, then run a fresh round fully in Hindi.</p>
+</body></html>
