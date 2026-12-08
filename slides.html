@@ -26,6 +26,7 @@ a{color:#0f3d8a}
 .nav{position:fixed;left:0;right:0;bottom:0;height:3.4rem;display:flex;align-items:center;justify-content:center;gap:1rem;background:#fff;border-top:1px solid #dfe3ea}
 .nav button{font:inherit;padding:.45rem 1.1rem;border:1px solid #0f3d8a;background:#0f3d8a;color:#fff;border-radius:6px;cursor:pointer}
 .nav button:disabled{opacity:.35;cursor:default}
+@media (max-width:520px){.nav{gap:.4rem}.nav button{padding:.4rem .6rem;font-size:.85rem}}
 #count{min-width:5rem;text-align:center;color:#445}
 @media (max-width:600px){.slide h2{font-size:1.05rem}.cap{font-size:.9rem}.text h1{font-size:1.4rem}.top span{display:none}}
 </style></head><body>
@@ -87,7 +88,7 @@ a{color:#0f3d8a}
 <section class="slide text"><h1>Thank you</h1><p>See the full results of the live test on WhatsApp, portal and console:</p><p><a href="index.html">Live test results &rarr;</a></p></section>
 
 </div>
-<div class="nav"><button id="prev" type="button">&larr; Prev</button><span id="count"></span><button id="next" type="button">Next &rarr;</button></div>
+<div class="nav"><button id="prev" type="button">&larr; Prev</button><span id="count"></span><button id="next" type="button">Next &rarr;</button><button id="voice" type="button" title="Reads each slide aloud and moves on">&#9654; Play with voice</button></div>
 <script>
 (function(){
   var s=document.querySelectorAll('.slide'),i=0,c=document.getElementById('count'),p=document.getElementById('prev'),n=document.getElementById('next');
@@ -97,6 +98,23 @@ a{color:#0f3d8a}
   var x=null;document.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
   document.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(d<0?i+1:i-1);x=null},{passive:true});
   go((parseInt(location.hash.slice(1),10)||1)-1);
+  // voice tour: the browser reads each slide aloud, then moves on (GIF slides stay at least 9 seconds)
+  var v=document.getElementById('voice'),tts=window.speechSynthesis,playing=false,timer=null;
+  if(!tts){v.style.display='none';return;}
+  function voiceFor(){var vs=tts.getVoices();return vs.find(function(x){return x.lang==='en-IN'})||vs.find(function(x){return /^en/.test(x.lang)})||null;}
+  function textOf(el){var t=el.cloneNode(true);t.querySelectorAll('.tag,img').forEach(function(n){n.remove()});return t.innerText.replace(/[\u2190-\u21ff]/g,' ').replace(/\s+/g,' ').trim();}
+  function speakSlide(){
+    clearTimeout(timer);tts.cancel();if(!playing)return;
+    var el=s[i],isGif=!!el.querySelector('img[src$=".gif"]'),t0=Date.now();
+    var u=new SpeechSynthesisUtterance(textOf(el)||'Next slide');var vo=voiceFor();if(vo)u.voice=vo;u.rate=0.95;
+    u.onend=function(){if(!playing)return;var wait=Math.max(1200,(isGif?9000:0)-(Date.now()-t0));
+      timer=setTimeout(function(){if(i>=s.length-1){stop();return;}go(i+1);speakSlide();},wait);};
+    tts.speak(u);
+  }
+  function stop(){playing=false;clearTimeout(timer);tts.cancel();v.innerHTML='&#9654; Play with voice';}
+  v.onclick=function(){if(playing){stop();return;}playing=true;v.innerHTML='&#9632; Stop voice';speakSlide();};
+  p.addEventListener('click',function(){if(playing)speakSlide()});n.addEventListener('click',function(){if(playing)speakSlide()});
+  document.addEventListener('keydown',function(e){if(playing&&/Arrow|Page|Home|End/.test(e.key))speakSlide();});
 })();
 </script>
 </body></html>
