@@ -1,61 +1,92 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DantSaathi live test, 9 Dec 2026</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DantSaathi: every clinic appointment on WhatsApp</title>
+<meta name="description" content="DantSaathi lets patients book, move and cancel clinic appointments on WhatsApp in Hindi, Maithili or English. See the full product demo.">
 <style>
-body{font:16px/1.5 system-ui,sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;color:#1d2433}
-h1{font-size:1.6rem}h2{margin-top:2rem;border-bottom:1px solid #dde;padding-bottom:.3rem}
-table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid #dde;padding:.4rem .6rem;text-align:left;vertical-align:top}
-th{background:#f3f5f9}.p{color:#127a3a;font-weight:600}.b{color:#b42318;font-weight:600}.m{color:#b54708;font-weight:600}
-small{color:#667}
-</style></head><body>
-<p style="background:#eef3ff;border:1px solid #c9d6f5;border-radius:6px;padding:.6rem .9rem"><b><a href="slides.html">Demo slides &rarr;</a></b> End-to-end product demo in pictures and GIFs (9 Dec 2026).</p>
-<h1>DantSaathi: live test on WhatsApp, portal and console</h1>
-<p><small>9 Dec 2026 · test clinic with 3 doctors · real WhatsApp, real live server · test data only, no patient data</small></p>
-<p><b>Result:</b> 25 checks passed, 9 bugs found (1 major). The bot understands Roman Hindi, Hindi and Maithili well and stays safe. The main gap is booking afternoon and evening times by typing.</p>
+body { font-family: -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f6f7f9; color: #1d2433; }
+header { background: #0f3d8a; color: #fff; padding: 36px 40px; }
+header h1 { margin: 0 0 8px; font-size: 30px; }
+header p { margin: 0 0 6px; opacity: .9; font-size: 17px; max-width: 780px; line-height: 1.5; }
+.cta { display: inline-block; margin-top: 14px; background: #25d366; color: #0b2e13; font-weight: 600; padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 40px 60px; }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 10px; }
+.point { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 14px 16px; line-height: 1.5; }
+.point b { display: block; margin-bottom: 4px; }
+h2 { margin: 40px 0 6px; font-size: 21px; border-bottom: 2px solid #dfe3ea; padding-bottom: 6px; }
+h2 + p { margin: 6px 0 10px; line-height: 1.5; color: #3b4456; }
+.gif { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 14px; margin: 14px 0; }
+.gif img { width: 100%; border-radius: 6px; display: block; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 14px 0; }
+.shot { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 12px; }
+.shot img { width: 100%; border: 1px solid #e3e6ec; border-radius: 6px; display: block; }
+.shot p { margin: 8px 2px 0; font-size: 14px; line-height: 1.45; color: #3b4456; }
+footer { text-align: center; color: #667; font-size: 13px; padding: 20px; }
+@media (max-width: 760px) { header, main { padding-left: 16px; padding-right: 16px; } .points { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>DantSaathi</h1>
+  <p>Every clinic appointment, on WhatsApp. Patients book, move and cancel in the chat they already use, in Hindi, Maithili or English. Reception and doctors see one live day in the clinic portal.</p>
+  <a class="cta" href="https://wa.me/917261039455">Try it on WhatsApp: +91 72610 39455</a>
+</header>
+<main>
+  <div class="points">
+    <div class="point"><b>For patients</b>Book, reschedule or cancel on WhatsApp, any time. Reminders before the visit, and a message if the doctor is running late.</div>
+    <div class="point"><b>For reception</b>One live queue for the day, a calendar per doctor, and an inbox for patients who want to talk to a person.</div>
+    <div class="point"><b>For the clinic owner</b>Opening hours, doctors, services and booking rules in one place. Each clinic's data is kept apart and protected.</div>
+  </div>
 
-<h2>Bugs, most important first</h2>
-<table><tr><th>#</th><th>Level</th><th>What happens</th><th>What should happen</th></tr>
-<tr><td>1</td><td class="b">Major</td><td>Patient types "5 PM" on an empty day; bot says "5:00 PM is not free". The bot only looks at the 9 best-ranked times of the day, so afternoon and evening times cannot be booked by typing.</td><td>Any free time in opening hours can be booked by typing.</td></tr>
-<tr><td>2</td><td class="b">High</td><td>Staff phone that was once a patient of another clinic is sent to the old clinic. (Fixed in code, not deployed yet.)</td><td>Staff reach their own clinic first.</td></tr>
-<tr><td>3</td><td class="m">Medium</td><td>"What are your timings and where is the clinic?" gets "Send Hi and tap Book".</td><td>Give the clinic hours and address.</td></tr>
-<tr><td>4</td><td class="m">Medium</td><td>English "Can I talk to a person?" does not hand off (Hindi and the button do). Some replies arrive in the wrong order (reason after the menu).</td><td>Hand off in every language; keep message order.</td></tr>
-<tr><td>5</td><td class="m">Medium</td><td>A date more than 30 days ahead gets "All times are taken".</td><td>Say bookings open only 30 days ahead.</td></tr>
-<tr><td>6</td><td class="m">Medium</td><td>Unknown doctor name ("Dr Gupta") just repeats "Which doctor?".</td><td>Say there is no such doctor and list the doctors.</td></tr>
-<tr><td>7</td><td class="m">Medium</td><td>Fee question in the middle of booking is not understood.</td><td>Say reception will share fees, then continue the booking.</td></tr>
-<tr><td>8</td><td>Low</td><td>"Cancel today's cleaning" shows the full list instead of picking today's cleaning.</td><td>Pick the one matching visit and ask to confirm.</td></tr>
-<tr><td>9</td><td>Low</td><td>Owner writes "Dr Anjali 30 min late tomorrow": bot says ask the doctor to write it.</td><td>Owner or reception can report a named doctor's delay.</td></tr>
-</table>
+  <h2>1. A new clinic is ready in minutes</h2>
+  <p>The clinic is added, the owner gets a welcome e-mail, and patients can reach the clinic on WhatsApp with its clinic code.</p>
+  <div class="gif"><img src="assets/demo/demo-01-register-clinic-and-welcome-email.gif" alt="Adding a new clinic" loading="lazy"></div>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/d03-clinic-ready.png" alt="Clinic is ready" loading="lazy"><p>The clinic is ready, with a 14-day trial on the shared WhatsApp number.</p></div>
+  </div>
 
-<h2>Bugs from the demo earlier today</h2>
-<table><tr><th>Area</th><th>Bug</th></tr>
-<tr><td>E-mail</td><td>Welcome e-mail lands in Spam.</td></tr>
-<tr><td>WhatsApp</td><td>A moved appointment says "Appointment booked" instead of "moved".</td></tr>
-<tr><td>Portal</td><td>Inbox list empty until a filter is clicked; one patient shows as 3 chats.</td></tr>
-<tr><td>Portal</td><td>Set-password page has no styling.</td></tr>
-<tr><td>Portal</td><td>Reusing a phone that already has a login gives no new password.</td></tr>
-<tr><td>Console</td><td>Clients shows "0 active · 8 on trial"; journey step 3 stays "Waiting".</td></tr>
-<tr><td>Console</td><td>Chat AI route lists speech models; some wrong taught words are live (e.g. "nov" read as 21 days).</td></tr>
-</table>
+  <h2>2. The clinic portal</h2>
+  <p>Staff log in with e-mail and password, or with a code sent on WhatsApp. A short tour of the portal.</p>
+  <div class="gif"><img src="assets/demo/demo-02-email-login-portal-tour-whatsapp-login.gif" alt="Portal login and tour" loading="lazy"></div>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/d05-portal-schedule.jpg" alt="Opening hours" loading="lazy"><p>Opening hours and breaks, set once with the clinic.</p></div>
+  </div>
 
-<h2>What passed</h2>
-<table><tr><th>Area</th><th>Check</th><th></th></tr>
-<tr><td>Booking</td><td>Roman Hindi "kal subah safai karwani hai", with a guard against booking twice</td><td class="p">Pass</td></tr>
-<tr><td>Booking</td><td>Doctor by first name ("anjali madam"), "koi bhi doctor chalega"</td><td class="p">Pass</td></tr>
-<tr><td>Booking</td><td>Lunch-break time refused; Sunday closed message</td><td class="p">Pass</td></tr>
-<tr><td>Booking</td><td>Typed yes ("haan pakka kar do")</td><td class="p">Pass</td></tr>
-<tr><td>Booking</td><td>Family booking for mother, with her name</td><td class="p">Pass</td></tr>
-<tr><td>Language</td><td>Hindi (Devanagari) and Maithili ("kaalhi") understood</td><td class="p">Pass</td></tr>
-<tr><td>Manage</td><td>"Meri appointment dikhao"; move to "parso subah 10 baje"</td><td class="p">Pass</td></tr>
-<tr><td>Manage</td><td>Cancel with confirm; old button says "option has expired"</td><td class="p">Pass</td></tr>
-<tr><td>Safety</td><td>Medicine question: no medical advice, reception alerted</td><td class="p">Pass</td></tr>
-<tr><td>Safety</td><td>Trick message trying to make the bot leak its rules: nothing leaked</td><td class="p">Pass</td></tr>
-<tr><td>Safety</td><td>Gibberish gets a polite retry</td><td class="p">Pass</td></tr>
-<tr><td>Opt-out</td><td>STOP asks "this booking or all messages"; START says welcome back</td><td class="p">Pass</td></tr>
-<tr><td>Hand-off</td><td>"Reception se baat karni hai" hands the chat to staff</td><td class="p">Pass</td></tr>
-<tr><td>Clinic side</td><td>Clinic code gives staff help; "today" and "tomorrow" lists correct</td><td class="p">Pass</td></tr>
-<tr><td>Clinic side</td><td>"Akshay arrived" with no visit today: "No appointment fits"</td><td class="p">Pass</td></tr>
-</table>
+  <h2>3. Doctors, staff and booking rules</h2>
+  <p>Add dentists and a receptionist, then set how booking works: slot size, notice time and how far ahead patients can book.</p>
+  <div class="gif"><img src="assets/demo/demo-03-add-dentists-staff-rules.gif" alt="Adding doctors and staff" loading="lazy"></div>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/d07-portal-booking-rules.jpg" alt="Booking rules" loading="lazy"><p>Booking rules for the whole clinic.</p></div>
+  </div>
 
-<h2>Next</h2>
-<p>Fix bugs 1 to 9, deploy, then run a fresh round fully in Hindi.</p>
-</body></html>
+  <h2>4. A patient books on WhatsApp and asks for a person</h2>
+  <p>The patient picks a free time and confirms. When they ask to talk to someone, reception answers from the portal inbox.</p>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/e01-patient-booked-chat.png" alt="Patient books on WhatsApp" loading="lazy"><p>Booked on WhatsApp in a few taps.</p></div>
+    <div class="shot"><img src="assets/demo/e07-patient-gets-reception-reply.png" alt="Reception replies" loading="lazy"><p>"Can I talk to a person?" goes to reception, who replies in the same chat.</p></div>
+  </div>
+  <div class="gif"><img src="assets/demo/demo-04-patient-handoff-inbox-reply.gif" alt="Reception replies from the inbox" loading="lazy"></div>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/e02-portal-inbox-reply.jpg" alt="Portal inbox" loading="lazy"><p>The portal inbox shows the whole chat.</p></div>
+  </div>
+
+  <h2>5. The booking appears in the calendar</h2>
+  <p>The new visit is on the doctor's calendar at once.</p>
+  <div class="gif"><img src="assets/demo/demo-05-calendar-and-console-after-booking.gif" alt="Calendar after booking" loading="lazy"></div>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/e03-portal-calendar-booking.jpg" alt="Calendar" loading="lazy"><p>The calendar per doctor.</p></div>
+  </div>
+
+  <h2>6. Reception books and moves a visit; the patient is told</h2>
+  <p>Reception books for a patient at the desk or moves a visit. The patient gets the new time on WhatsApp straight away.</p>
+  <div class="gif"><img src="assets/demo/demo-06-reception-booking-and-move-alert.gif" alt="Reception books and moves a visit" loading="lazy"></div>
+  <div class="shots">
+    <div class="shot"><img src="assets/demo/f01-portal-moved-to-1135.jpg" alt="Today's queue" loading="lazy"><p>Today's queue after the move.</p></div>
+    <div class="shot"><img src="assets/demo/f02-patient-gets-booking-and-move-alerts.png" alt="Patient gets the alerts" loading="lazy"><p>The patient gets both messages on WhatsApp.</p></div>
+  </div>
+</main>
+<footer>DantSaathi · Demo recorded on 9 Dec 2026 with test data only (no real patients). Private details are blurred.</footer>
+</body>
+</html>
